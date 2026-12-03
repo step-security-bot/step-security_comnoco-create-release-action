@@ -1,7 +1,10 @@
 jest.mock('@actions/core');
 jest.mock('@actions/github');
+jest.mock('axios');
 
 jest.mock('fs', () => ({
+  existsSync: jest.fn().mockReturnValue(false),
+  readFileSync: jest.fn(),
   promises: {
     access: jest.fn(),
   },
@@ -32,8 +35,10 @@ describe('Create Release', () => {
     context.sha = 'sha';
 
     const github = {
-      repos: {
-        createRelease,
+      rest: {
+        repos: {
+          createRelease,
+        },
       },
     };
 

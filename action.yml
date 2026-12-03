@@ -1,6 +1,6 @@
 name: 'Create a Release in a GitHub Action'
 description: 'Create a release for a tag in your repository'
-author: 'Comnoco Ltd'
+author: 'step-security'
 inputs:
   tag_name:
     description:
@@ -49,7 +49,7 @@ outputs:
   upload_url:
     description: 'The URL for uploading assets to the release'
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
 branding:
   icon: 'tag'
